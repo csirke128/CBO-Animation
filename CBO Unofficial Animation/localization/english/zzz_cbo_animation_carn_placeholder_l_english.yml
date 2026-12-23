@@ -1,4 +1,5 @@
-rule_carn_sex_interaction: "#X Carnalitas:#! $carn_sex_interaction$"
+﻿l_english:
+ rule_carn_sex_interaction: "#X Carnalitas:#! $carn_sex_interaction$"
  setting_carn_sex_interaction_disabled: "Disabled"
  setting_carn_sex_interaction_disabled_desc: "Carnalitas's Character Interaction to have sex with a chosen character will be disabled."
  setting_carn_sex_interaction_enabled: "#high Enabled#!"
