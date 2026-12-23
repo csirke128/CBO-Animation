@@ -23,13 +23,13 @@
                 index = 2
 				male = {
 					1 = male_clothes_religious_orthodox_high_01
-                    1 = male_clothes_religious_orthodox_head_01_common
+                    1 = male_clothes_religious_orthodox_head_01
                     1 = male_clothes_religious_muslim_high_01
                     1 = male_clothes_religious_dde_muslim_head_01_common
 					1 = male_clothes_religious_catholic_devoted_01_dominican
 					1 = male_clothes_religious_catholic_devoted_02_franciscan
 					1 = male_clothes_religious_catholic_high_01
-					2 = male_clothes_religious_dde_catholic_high_01_common
+					2 = male_clothes_religious_dde_catholic_high_01
 					1 = male_clothes_religious_catholic_head_01
                     1 = male_clothes_religious_buddhist_high_01
                     1 = male_clothes_religious_jewish_head_01
@@ -71,7 +71,7 @@
 			religious_orthodox_head_clothes_equal = {
 				index = 202
 				male = {
-					1 = male_clothes_religious_orthodox_head_01_common
+					1 = male_clothes_religious_orthodox_head_01
 				}
 				female = {
 					1 = female_clothes_religious_orthodox_head_01_common
@@ -123,7 +123,7 @@
 				index = 206
 				male = { # Duplicate weights to make seed different from catholic_high headgear gene
 					1 = male_clothes_religious_catholic_high_01
-					2 = male_clothes_religious_dde_catholic_high_01_common
+					2 = male_clothes_religious_dde_catholic_high_01
 					1 = male_clothes_religious_catholic_high_01
 				}
 				female = { # Duplicate weights to make seed different from catholic_high headgear gene
