@@ -242,7 +242,7 @@ window = {
             onclick = "[RoyalCourtWindow.Close]"
             onclick = "[GetPlayer.OpenRoyalCourtView( 'throne' )]"
 
-            texture = "gfx/interface/skinned/hud_maintab/maintab_courtview.dds"
+            texture = "gfx/interface/icons/hud_maintab/maintab_courtview.dds"
 			using = Animation_ShowHide_Quick
 
 			background = {
@@ -385,7 +385,7 @@ window = {
 
 								enabled = "[Inventory.HasArtifactsOfSlotType( InventorySlot.GetType )]"
 
-								tooltip = ROYAT_COURT_SLOT_TOOLTIP
+								tooltip = ROYAL_COURT_SLOT_TOOLTIP
 
 								button_plus = {
 									visible = "[Inventory.HasUnequippedArtifactsInSlotType( InventorySlot.GetType )]"
