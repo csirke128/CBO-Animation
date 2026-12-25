@@ -237,7 +237,6 @@ window = {
 			parentanchor = top|right
 			position = { -12 98 }
 
-			shortcut = "reload_window"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
             onclick = "[RoyalCourtWindow.Close]"
             onclick = "[GetPlayer.OpenRoyalCourtView( 'throne' )]"
