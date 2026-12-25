@@ -7,3 +7,4 @@
  COURT_VISUAL_BEDROOM_MENA_1_G3_DESC: "A Bedroom in a Mena Palace."
  COURT_VISUAL_BEDROOM_INDIAN_1_G3_TITLE: "Indian Bedroom"
  COURT_VISUAL_BEDROOM_INDIAN_1_G3_DESC: "A Bedroom in an Indian Palace."
+ ROYAL_COURT_CBO_RELOAD_COURT: "Reloads the court room to fix scene not loading. Use when the bed is empty."

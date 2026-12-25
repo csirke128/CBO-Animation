@@ -20,6 +20,7 @@ window = {
 
 	state = {
 		name = _show
+        #CBO
         next = "chtovis"
 		# Don't clear tabs etc. here, we need to be able to open the Royal Court in the Artifact tab from Character Inventory.
 
@@ -39,7 +40,14 @@ window = {
 		on_finish = "[RoyalCourtWindow.AccessInspirationsWindow.ClearSelectedInspiration]"
 		on_start = "[GetVariableSystem.Clear( 'hide_bottom_left_HUD' )]"
 	}
-
+    
+    #CBO
+    # this is a workaround to force the game to recalculate the court room type for the character
+    # CBO uses flags to switch the court room to the bedroom ones, but since the game caches the
+    # currently selected court room, this never takes effect.
+    # by switching to the court room selection window, and calling reset, we can force it to 
+    # switch to the bedroom court.
+    # TODO maybe save the currently selected court, and switch back to it when the bedroom scene ends
     state = {
         name = "chtovis"
         next = "chtothrone"
@@ -175,6 +183,7 @@ window = {
 						button = {
 							name = "court_event_icon"
 							parentanchor = hcenter
+                            #CBO
 							visible = "[Not( CourtEventWindow.HasOpenEvent )]"
                             
 							texture = "gfx/interface/icons/alerts/action_has_open_court_event.dds"
@@ -219,6 +228,7 @@ window = {
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
 			onclick = "[RoyalCourtWindow.Close]"
 			
+            #CBO
 			datacontext = "[GetScriptedGui( 'carnal_court_close_gui' )]"
 			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
 
@@ -230,7 +240,8 @@ window = {
 				alpha = 0.8
 			}
 		}
-
+        
+        #CBO
 		button_close = {
 			name = "reload_court_view"
 			visible = "[And( Not( VariableSystem.Exists('royal_court_screenshot_window' ) ), Not( RoyalCourtWindow.IsPlacingArtifact ) )]"
@@ -240,6 +251,7 @@ window = {
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
             onclick = "[RoyalCourtWindow.Close]"
             onclick = "[GetPlayer.OpenRoyalCourtView( 'throne' )]"
+            tooltip = "ROYAL_COURT_CBO_RELOAD_COURT"
 
             texture = "gfx/interface/icons/hud_maintab/maintab_courtview.dds"
 			using = Animation_ShowHide_Quick
@@ -382,9 +394,8 @@ window = {
 
 								onclick = "[RoyalCourtWindow.OnClickArtifactSlot( InventorySlot.Self )]"
 
-								enabled = "[Inventory.HasArtifactsOfSlotType( InventorySlot.GetType )]"
-
-								tooltip = ROYAL_COURT_SLOT_TOOLTIP
+								enabled = "[And(Inventory.HasArtifactsOfSlotType( InventorySlot.GetType ), RoyalCourtWindow.IsSlotAvailable(InventorySlot.Self))]"
+								tooltip = "[RoyalCourtWindow.GetSlotAvailabilityTooltip( InventorySlot.Self )]"
 
 								button_plus = {
 									visible = "[Inventory.HasUnequippedArtifactsInSlotType( InventorySlot.GetType )]"
@@ -1176,6 +1187,7 @@ window = {
 
 						hbox = {
 							margin = { 10 0 }
+							alwaystransparent = yes
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
@@ -1183,6 +1195,7 @@ window = {
 								align = center|nobaseline
 								text = "ARTIFACT_STORAGE"
 								default_format = "#clickable"
+								alwaystransparent = yes
 							}
 
 							text_single = {
@@ -1191,6 +1204,7 @@ window = {
 								align = center|nobaseline
 								text = "[Inventory.GetNumOfArtifactInCategory( 'court' )]"
 								default_format = "#clickable"
+								alwaystransparent = yes
 							}
 						}
 
@@ -1243,6 +1257,7 @@ window = {
 			alpha = 0.4
 			tooltip = "ROYAL_COURT_SCREENSHOT_BUTTON_TT"
 			using = tooltip_nw
+            #CBO
 			parentanchor = top|right
 			position = {-15 140}
 
@@ -1284,7 +1299,8 @@ window = {
 				alwaystransparent = yes
 			}
 		}
-
+        
+        #CBO
 		flowcontainer = {
 			direction = vertical
 
@@ -2083,7 +2099,7 @@ types RoyalCourtTypes
 
 			text_single = {
 				parentanchor = center
-				text = "[LocalPlayerNewArtifacts.GetNumNewArtifactsOfCategory( 'court' )|V]"
+				text = "[Add_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( 'library' ), Add_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( 'curio' ), LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( 'creature' ) ) )|V]"
 				default_format = "#high"
 				align = nobaseline
 			}
